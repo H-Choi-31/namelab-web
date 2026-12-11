@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAME Lab — Nucleic Acids Molecular Engineering | Ewha Womans University</title>
+  <meta name="description" content="Nucleic Acids Molecular Engineering (NAME) Lab at Ewha Womans University. We engineer life by decoding and rewriting nature's programming language — nucleic acids." />
+
+  <!-- Inline SVG Favicon: 04. Slanted-Cut Minimal 'N' Monogram -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7.5 34.5V7.5h4.3l15 20v7l-4-4-11.2-14.9v14.8l-4.1 4.1z' fill='%23141615'/%3E%3Cpath d='M28.2 34.5V10.8l4.3-4.3v23.7l-4.3 4.3z' fill='%2300462A'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ewha: {
+              DEFAULT: '#00462A',
+              hover: '#003620',
+              tint: '#EEF4F1',
+              border: '#C6D9CF',
+            },
+            paper: {
+              DEFAULT: '#FFFFFF',
+              warm: '#F8F8F6',
+            },
+            ink: {
+              DEFAULT: '#141615',
+              muted: '#5B635E',
+              subtle: '#8A938D',
+            },
+            hairline: '#E4E6E3',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial base refinements */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #141615;
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Subtle fade-in for SPA view transitions */
+    @keyframes fadeInView {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-animate {
+      animation: fadeInView 0.28s ease-out forwards;
+    }
+
+    /* Clean subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F8F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D2D6D3;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A5AEA8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-ewha-tint selection:text-ewha">
+
+  <!-- =====================================================================
+       STICKY MINIMAL HEADER & NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Top-Left Logo: 04. Slanted-Cut Minimal 'N' Monogram (Sticky-End Cut, No Arrows) -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="flex items-center gap-3 group focus:outline-none text-left"
+        aria-label="NAME Lab Home"
+      >
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 40 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+          aria-hidden="true"
+        >
+          <!-- Charcoal Strand: Left vertical + diagonal with crisp 45-degree slanted cuts -->
+          <path d="M 7.5 34.5 V 7.5 H 11.8 L 26.8 27.5 V 34.5 L 22.8 30.5 L 11.6 15.6 V 30.4 L 7.5 34.5 Z" fill="#141615" />
+          <!-- Ewha Green Strand: Right vertical with crisp 45-degree sticky-end slanted cuts -->
+          <path d="M 28.2 34.5 V 10.8 L 32.5 6.5 V 30.2 L 28.2 34.5 Z" fill="#00462A" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-sans font-semibold tracking-[0.06em] text-[15px] text-ink">NAME LAB</span>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-ewha uppercase mt-1">EWHA</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
+        <button data-nav="research" onclick="navigateTo('research')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">Research</button>
+        <button data-nav="people" onclick="navigateTo('people')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">People</button>
+        <button data-nav="publications" onclick="navigateTo('publications')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">Publications</button>
+        <button data-nav="news" onclick="navigateTo('news')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">News &amp; Events</button>
+        <div class="w-px h-4 bg-hairline mx-2"></div>
+        <button
+          type="button"
+          onclick="navigateToJoin()"
+          class="px-4 py-2 rounded-md text-sm font-medium bg-ewha text-white hover:bg-ewha-hover transition-colors"
+        >
+          Join Us
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden p-2.5 rounded-md border border-hairline text-ink hover:bg-paper-warm transition-colors"
+        aria-label="Toggle Navigation Menu"
+        aria-expanded="false"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-paper px-5 py-4 space-y-1.5">
+      <button data-nav-mobile="home" onclick="navigateTo('home')" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium">Home</button>
+      <button data-nav-mobile="research" onclick="navigateTo('research')" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium">Research</button>
+      <button data-nav-mobile="people" onclick="navigateTo('people')" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium">People</button>
+      <button data-nav-mobile="publications" onclick="navigateTo('publications')" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium">Publications</button>
+      <button data-nav-mobile="news" onclick="navigateTo('news')" class="block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium">News &amp; Events</button>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="navigateToJoin()"
+          class="w-full py-2.5 px-4 rounded-md text-sm font-medium bg-ewha text-white hover:bg-ewha-hover transition-colors text-center"
+        >
+          Join Us (Recruiting)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN SPA CONTENT CONTAINER (Populated dynamically from LAB_DATA)
+  ====================================================================== -->
+  <main id="app-root" class="flex-1 w-full"></main>
+
+  <!-- =====================================================================
+       PERSISTENT EDITORIAL FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-hairline bg-paper-warm mt-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-hairline">
+        <!-- Brand & Mission -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M 7.5 34.5 V 7.5 H 11.8 L 26.8 27.5 V 34.5 L 22.8 30.5 L 11.6 15.6 V 30.4 L 7.5 34.5 Z" fill="#141615" />
+              <path d="M 28.2 34.5 V 10.8 L 32.5 6.5 V 30.2 L 28.2 34.5 Z" fill="#00462A" />
+            </svg>
+            <span class="font-sans font-semibold tracking-[0.06em] text-sm text-ink">NAME LAB</span>
+            <span class="font-mono text-[11px] text-ewha bg-ewha-tint px-2 py-0.5 rounded">EWHA</span>
+          </div>
+          <p class="text-sm text-ink-muted leading-relaxed max-w-sm">
+            Nucleic Acids Molecular Engineering Lab<br />
+            Department of Life Science, Ewha Womans University
+          </p>
+        </div>
+
+        <!-- Location & Contact -->
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">Location &amp; Contact</p>
+          <p id="footer-location" class="text-ink-muted leading-relaxed"></p>
+          <div class="flex items-center gap-2 pt-1">
+            <a id="footer-email-link" href="#" class="font-mono text-xs text-ewha hover:underline"></a>
+            <button
+              type="button"
+              onclick="copyLabEmail()"
+              class="font-mono text-[11px] px-2 py-1 rounded border border-hairline bg-paper text-ink-muted hover:text-ewha hover:border-ewha-border transition-colors"
+              title="Copy email address"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">Links</p>
+          <ul class="space-y-1.5">
+            <li>
+              <a id="footer-scholar" href="#" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-ewha transition-colors inline-flex items-center gap-1">
+                Google Scholar <span class="text-xs">↗</span>
+              </a>
+            </li>
+            <li>
+              <a id="footer-dept" href="#" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-ewha transition-colors inline-flex items-center gap-1">
+                Ewha Dept. of Life Science <span class="text-xs">↗</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" onclick="navigateTo('publications')" class="text-ink-muted hover:text-ewha transition-colors">
+                Publications Archive
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-subtle font-mono">
+        <span id="footer-copyright"></span>
+        <span>5' — NUCLEIC ACIDS MOLECULAR ENGINEERING — 3'</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Replaces alert() for copy feedback)
+  ====================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-xs font-mono px-4 py-3 rounded-lg border border-ink-muted/30 shadow-sm flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & LOGIC
+       EDITABLE LAB_DATA OBJECT: Lab students can update text, images,
+       papers, members, and news here without touching HTML or CSS.
+  ====================================================================== -->
+  <script>
+    const LAB_DATA = {
+      meta: {
+        labShortName: 'NAME Lab',
+        labFullName: 'Nucleic Acids Molecular Engineering Lab',
+        eyebrow: 'EWHA WOMANS UNIVERSITY · DEPT. OF LIFE SCIENCE',
+        headline: "We engineer life by decoding and rewriting nature's programming language — nucleic acids.",
+        mission:
+          'We develop programmable nucleic acid technologies spanning synthetic biology, single-molecule proteomics, DNA nanotechnology, and molecular biophysics.',
+        heroVideoUrl: 'assets/dna-loop.mp4', // ChimeraX 렌더링 영상 경로 (없으면 3D 캔버스 자동 표시)
+        email: 'hansol.choi@ewha.ac.kr',
+        location: 'Science Building A (종합과학관 A동), Rm. 310, Ewha Womans University, 52 Ewhayeodae-gil, Seodaemun-gu, Seoul, Korea',
+        scholarUrl: 'https://scholar.google.com/citations?user=placeholder',
+        deptUrl: 'https://biology.ewha.ac.kr/',
+        copyright: '© 2026 NAME Lab, Ewha Womans University. All rights reserved.',
+      },
+
+      researchAreas: [
+        {
+          id: 'synthetic-biology',
+          index: '01 / 04',
+          title: 'Synthetic Biology',
+          image: '', // 예: 'images/research-synbio.png' (비워두면 기본 SVG 모식도 표시)
+          shortDesc:
+            'High-fidelity, high-complexity gene library platforms overcoming microchip-based oligo synthesis errors.',
+          keywords: ['Oligo Synthesis', 'Error Correction', 'Gene Libraries', 'Programmable Polymerase'],
+          flow: [
+            { step: '01 · Challenge', text: 'Microchip-based DNA synthesis introduces sequence errors and drop-outs at scale.' },
+            { step: '02 · Platform', text: 'High-throughput synthesis-and-selection & temperature-controlled enzymatic synthesis.' },
+            { step: '03 · Mechanism', text: 'Single-nucleotide resolution barcode identification and sequence-independent error profiling.' },
+            { step: '04 · Application', text: 'Ultra-pure multiplex gene libraries for functional genomics and protein engineering.' },
+          ],
+          diagramType: 'synbio',
+        },
+        {
+          id: 'single-molecule-proteomics',
+          index: '02 / 04',
+          title: 'Single-Molecule Proteomics',
+          image: '', // 예: 'images/research-proteomics.png'
+          shortDesc:
+            'Massively parallel, high-throughput single-molecule protein fingerprinting using nucleic acid probes.',
+          keywords: ['Single-Molecule', 'Protein Fingerprinting', 'DNA Barcoding', 'High-Throughput'],
+          flow: [
+            { step: '01 · Challenge', text: 'Bulk mass spectrometry struggles with low-abundance proteoforms and single-cell sensitivity.' },
+            { step: '02 · Platform', text: 'DNA-barcoded molecular recognition arrays for parallel single-molecule readout.' },
+            { step: '03 · Mechanism', text: 'Kinetic and affinity fingerprinting translated into digital nucleic acid signals.' },
+            { step: '04 · Application', text: 'Next-generation clinical diagnostics and quantitative single-cell proteomics.' },
+          ],
+          diagramType: 'proteomics',
+        },
+        {
+          id: 'dna-nanotechnology',
+          index: '03 / 04',
+          title: 'DNA Nanotechnology',
+          image: '', // 예: 'images/research-nanotech.png'
+          shortDesc:
+            'Non-genomic nucleic acid engineering: quaternary DNA digital data storage, molecular logic, and nanoscale architectures.',
+          keywords: ['DNA Data Storage', 'Molecular Computing', 'DNA Logic Circuits', 'Responsive Hydrogels'],
+          flow: [
+            { step: '01 · Challenge', text: 'Conventional silicon storage and static biomaterials face density and programmability limits.' },
+            { step: '02 · Platform', text: 'Quaternary DNA archival memory, reset-free DNA logic circuits, and photo-reactive DNA cross-links.' },
+            { step: '03 · Mechanism', text: 'Predictable Watson–Crick base pairing and strand displacement kinetics.' },
+            { step: '04 · Application', text: 'Ultra-dense archival data storage, real-time molecular computation, and polymorphing materials.' },
+          ],
+          diagramType: 'nanotech',
+        },
+        {
+          id: 'biophysics',
+          index: '04 / 04',
+          title: 'Biophysics',
+          image: '', // 예: 'images/research-biophysics.png'
+          shortDesc:
+            'High-throughput single-molecule force spectroscopy to decode force-induced signaling such as immune cell activation.',
+          keywords: ['Force Spectroscopy', 'Mechanobiology', 'Immune Activation', 'Molecular Mechanics'],
+          flow: [
+            { step: '01 · Challenge', text: 'Mechanical forces regulate cellular signaling but are difficult to measure at high throughput.' },
+            { step: '02 · Platform', text: 'Nucleic acid-tethered massively parallel single-molecule force spectroscopy.' },
+            { step: '03 · Mechanism', text: 'Piconewton-scale force application and real-time conformational readout of receptor–ligand bonds.' },
+            { step: '04 · Application', text: 'Decoding mechanotransduction in immune cell activation and therapeutic antibody screening.' },
+          ],
+          diagramType: 'biophysics',
+        },
+      ],
+
+      people: {
+        pi: {
+          name: 'Prof. Hansol Choi',
+          koreanName: '최한솔 교수',
+          initials: 'HC',
+          photo: '', // 예: 'images/pi.jpg' (비워두면 이니셜 모노그램 프레임 자동 표시)
+          role: 'Principal Investigator · Assistant Professor',
+          affiliation: 'Department of Life Science, Ewha Womans University',
+          office: 'Science Building A (종합과학관 A동), Rm. 310',
+          email: 'hansol.choi@ewha.ac.kr',
+          bio: 'Hansol Choi leads the Nucleic Acids Molecular Engineering (NAME) Lab at Ewha Womans University. His research bridges electrical engineering, biophysics, and molecular biology to build programmable nucleic acid platforms.',
+          career: [
+            { period: '2026 – Present', detail: 'Assistant Professor, Dept. of Life Science, Ewha Womans University' },
+            { period: '2022 – 2026', detail: 'HFSP Postdoctoral Fellow, Harvard Medical School (Advisor: Prof. Wesley Wong)' },
+            { period: 'Ph.D. & B.S.', detail: 'Electrical and Computer Engineering, Seoul National University (Advisor: Prof. Sunghoon Kwon)' },
+          ],
+          honors: [
+            'Minister of Science and ICT (MSIT) Commendation (2023)',
+            'Minister of Education (MOE) Commendation (2021)',
+            'Human Frontier Science Program (HFSP) Long-Term Fellowship',
+          ],
+        },
+        interns: [
+          { name: 'Minseo Hwang', initials: 'MH', photo: '', role: 'Undergraduate Intern', major: 'Life Science' }, // 예: photo: 'images/member-minseo.jpg'
+          { name: 'Siju Yu', initials: 'SY', photo: '', role: 'Undergraduate Intern', major: 'Life Science' }, // 예: photo: 'images/member-siju.jpg'
+          { name: 'Yerin Park', initials: 'YP', photo: '', role: 'Undergraduate Intern', major: 'Life Science' }, // 예: photo: 'images/member-yerin.jpg'
+          { name: 'Chaebeen Yoo', initials: 'CY', photo: '', role: 'Undergraduate Intern', major: 'Computer Science and Engineering' }, // 예: photo: 'images/member-chaebeen.jpg'
+        ],
+      },
+
+      /* =====================================================================
+         PUBLICATIONS AUTHOR FORMATTING GUIDE:
+         - 강조하고 싶은 저자(PI / 랩 멤버)는 **이름** 으로 감싸면 자동으로 진하게 표시됩니다.
+         - 공동 1저자는 †, 교신저자는 * 기호를 그대로 붙여 작성하세요.
+         - 예: '**H. Choi**†, S. Kim†, Y. Choi*, S. Kwon*'
+      ====================================================================== */
+      publications: [
+        {
+          id: 'pub-2026-natcomm',
+          year: 2026,
+          journal: 'Nature Communications',
+          badge: 'Accepted / 2026',
+          title: 'Programmable One-Pot Polymerase-Mediated DNA Synthesis Via Temperature Control',
+          authors: '**H. Choi**, Y. Choi*, et al. (in collaboration with KAIST)',
+          doi: 'https://doi.org/10.1038/s41467-026-00000-0',
+          abstract:
+            'We introduce a temperature-controlled, one-pot polymerase-mediated DNA synthesis strategy that enables programmable nucleic acid assembly without complex multi-step fluidics.',
+        },
+        {
+          id: 'pub-2026-sciadv',
+          year: 2026,
+          journal: 'Science Advances',
+          badge: '2026',
+          title: 'Reset-free DNA logic circuits for real-time input processing and memory',
+          authors: '**H. Choi**, et al.',
+          doi: 'https://doi.org/10.1126/sciadv.0000000',
+          abstract:
+            'A reset-free DNA strand-displacement architecture capable of continuous real-time molecular signal processing and reversible state memory.',
+        },
+        {
+          id: 'pub-2026-small',
+          year: 2026,
+          journal: 'Small',
+          badge: 'Back Cover',
+          highlight: true,
+          title: 'Single-Molecule Force and Nucleic Acid Engineering for Quantitative Mechanobiology',
+          authors: '**H. Choi**, W. P. Wong*, et al. (Harvard Medical School)',
+          doi: 'https://doi.org/10.1002/smll.202600000',
+          abstract:
+            'Featured as the Back Cover of Small. Demonstrates nucleic acid-based force-spectroscopy probes for high-throughput interrogation of biomolecular interactions under mechanical load.',
+        },
+        {
+          id: 'pub-2025-natcomm',
+          year: 2025,
+          journal: 'Nature Communications',
+          badge: '2025',
+          title: 'Oligonucleotide subsets selection by single nucleotide resolution barcode identification',
+          authors: '**H. Choi**, et al.',
+          doi: 'https://doi.org/10.1038/s41467-025-00000-0',
+          abstract:
+            'A high-precision retrieval method enabling selective extraction of target oligonucleotide subsets from dense pools using single-nucleotide resolution barcoding.',
+        },
+        {
+          id: 'pub-2025-advmater',
+          year: 2025,
+          journal: 'Advanced Materials',
+          badge: 'Frontispiece',
+          title: 'Polymorphing Hydrogels Regulated by Photo-reactive DNA Cross-links',
+          authors: '**H. Choi**, et al.',
+          doi: 'https://doi.org/10.1002/adma.202500000',
+          abstract:
+            'Selected as Frontispiece. Programmable hydrogels whose mechanical and structural states are dynamically reconfigured via light-responsive nucleic acid cross-linkers.',
+        },
+        {
+          id: 'pub-2023-acssynbio',
+          year: 2023,
+          journal: 'ACS Synthetic Biology',
+          badge: '2023',
+          title: 'Highly Accurate Sequence- and Position-Independent Error Profiling of DNA Synthesis and Sequencing',
+          authors: '**H. Choi**, S. Kwon*, et al.',
+          doi: 'https://doi.org/10.1021/acssynbio.3c00000',
+          abstract:
+            'A systematic framework for decoupling and quantifying synthesis versus sequencing error rates independent of sequence context and nucleotide position.',
+        },
+        {
+          id: 'pub-2022-natbiotech',
+          year: 2022,
+          journal: 'Nature Biotechnology',
+          badge: '2022',
+          title: 'Purification of multiplex oligonucleotide libraries by synthesis and selection',
+          authors: '**H. Choi**, S. Kwon*, et al.',
+          doi: 'https://doi.org/10.1038/s41587-022-00000-0',
+          abstract:
+            'Demonstrates a scalable synthesis-and-selection platform that dramatically reduces error rates in microchip-synthesized multiplex oligonucleotide libraries.',
+        },
+      ],
+
+      news: [
+        {
+          date: '2026.09',
+          category: 'Grant',
+          title: 'NRF 기본연구 (Basic Research Grant) 선정',
+          description: '한국연구재단(NRF) 기초연구사업 기본연구 과제에 선정되었습니다.',
+        },
+        {
+          date: '2026.07',
+          category: 'Grant',
+          title: 'NRF 미래유망융합기술 파이오니어 사업 선정',
+          description:
+            '경희대학교 박욱 교수팀, 전남대학교 박호성 교수팀과 공동으로 한국연구재단 미래유망융합기술 파이오니어 사업에 선정되었습니다.',
+        },
+        {
+          date: '2026.06',
+          category: 'Paper',
+          title: 'Nature Communications 논문 게재 승인 (Accept)',
+          description:
+            'KAIST 최영재 교수팀과 공동 연구한 "Programmable One-Pot Polymerase-Mediated DNA Synthesis Via Temperature Control" 논문이 Nature Communications에 게재 승인되었습니다.',
+          pubId: 'pub-2026-natcomm',
+        },
+        {
+          date: '2026.05',
+          category: 'Cover',
+          title: 'Small 저널 Back Cover 선정',
+          description:
+            'Harvard Medical School Wesley Wong 교수팀과의 공동 연구 성과가 재료·나노 분야 국제학술지 Small의 Back Cover로 선정되었습니다.',
+          pubId: 'pub-2026-small',
+          isCoverHighlight: true,
+        },
+        {
+          date: '2026.04',
+          category: 'Paper',
+          title: 'Science Advances 논문 출판 (Published)',
+          description:
+            '"Reset-free DNA logic circuits for real-time input processing and memory" 논문이 Science Advances에 출판되었습니다.',
+          pubId: 'pub-2026-sciadv',
+        },
+        {
+          date: '2026.03',
+          category: 'Lab',
+          title: 'NAME Lab 이화여자대학교 개소',
+          description:
+            'Nucleic Acids Molecular Engineering (NAME) Lab이 이화여자대학교 자연과학대학 생명과학과(종합과학관 A동 310호)에 새롭게 문을 열었습니다.',
+        },
+      ],
+
+      recruiting: {
+        eyebrow: 'WE ARE RECRUITING',
+        title: 'Join the NAME Lab',
+        englishNote:
+          'We are actively recruiting motivated Undergraduate Interns, Graduate Students (M.S. / Ph.D. / Integrated), and Postdoctoral Researchers passionate about nucleic acid engineering, synthetic biology, and biophysics.',
+        koreanNote:
+          '생명과학, 화학, 물리, 전자/컴퓨터공학 등 자연과학 및 공학 전 분야의 학부생 인턴, 대학원생(석사·박사·통합과정), 박사후연구원을 모집합니다. 전공이나 이수 과목에 관계없이 지원 가능하며, 장학금 지원 및 진학·진로 상담을 언제든 환영합니다.',
+        positions: [
+          { title: 'Undergraduate Interns', desc: '학부 연구생 · 학기 중 / 방학 인턴십 상시 모집' },
+          { title: 'Graduate Students (M.S. / Ph.D.)', desc: '등록금 및 생활비 장학금 지원 · 진학 상담 환영' },
+          { title: 'Postdoctoral Researchers', desc: '합성생물학, DNA 나노기술, 생물물리학 분야' },
+        ],
+      },
+    };
+
+    // =========================================================================
+    // STATE, HELPERS & NAVIGATION CONTROLLER
+    // =========================================================================
+    const appState = {
+      currentView: 'home',
+      pubYearFilter: 'All',
+      pubSearchQuery: '',
+      expandedPubs: {},
+      canvasAnimationId: null,
+    };
+
+    /**
+     * Converts **Author Name** in LAB_DATA.publications into semibold dark ink.
+     */
+    function formatAuthors(authorStr) {
+      if (!authorStr) return '';
+      return authorStr.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
+    }
+
+    function navigateTo(viewName) {
+      appState.currentView = viewName;
+      closeMobileMenu();
+      updateActiveNavLinks();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToJoin() {
+      closeMobileMenu();
+      if (appState.currentView !== 'home') {
+        appState.currentView = 'home';
+        updateActiveNavLinks();
+        renderApp();
+      }
+      setTimeout(() => {
+        const el = document.getElementById('join-us-section');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+
+    function updateActiveNavLinks() {
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === appState.currentView;
+        btn.className = isActive
+          ? 'nav-link px-3.5 py-2 rounded-md text-sm font-medium text-ewha bg-ewha-tint transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-md text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm transition-colors';
+      });
+
+      document.querySelectorAll('[data-nav-mobile]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav-mobile') === appState.currentView;
+        btn.className = isActive
+          ? 'block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium text-ewha bg-ewha-tint'
+          : 'block w-full text-left px-3 py-2.5 rounded-md text-sm font-medium text-ink-muted hover:text-ink hover:bg-paper-warm';
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    // =========================================================================
+    // CLIPBOARD & TOAST UTILITIES (Uses execCommand for iFrame compatibility)
+    // =========================================================================
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyLabEmail() {
+      const email = LAB_DATA.meta.email;
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied: ${email}`);
+      } catch (err) {
+        showToast(`Email: ${email}`);
+      }
+    }
+
+    // =========================================================================
+    // JOURNAL COVER-ART 3D B-DNA RENDERER + CHIMERAX VIDEO SLOT CONTROLLER
+    // =========================================================================
+    function initHeroCanvas() {
+      if (appState.canvasAnimationId) {
+        cancelAnimationFrame(appState.canvasAnimationId);
+        appState.canvasAnimationId = null;
+      }
+
+      const canvas = document.getElementById('hero-dna-canvas');
+      const video = document.getElementById('hero-dna-video');
+      const badgeEl = document.getElementById('hero-dna-badge');
+      if (!canvas) return;
+
+      let videoActive = false;
+
+      // Attempt to load optional ChimeraX / Blender loop video (assets/dna-loop.mp4)
+      if (video && LAB_DATA.meta.heroVideoUrl) {
+        video.src = LAB_DATA.meta.heroVideoUrl;
+        video.addEventListener(
+          'loadeddata',
+          () => {
+            videoActive = true;
+            video.classList.remove('opacity-0', 'pointer-events-none');
+            video.classList.add('opacity-100');
+            canvas.classList.add('opacity-0', 'pointer-events-none');
+            if (badgeEl) badgeEl.textContent = 'ChimeraX Render';
+            if (appState.canvasAnimationId) {
+              cancelAnimationFrame(appState.canvasAnimationId);
+              appState.canvasAnimationId = null;
+            }
+          },
+          { once: true }
+        );
+        video.addEventListener(
+          'error',
+          () => {
+            video.classList.add('hidden');
+          },
+          { once: true }
+        );
+      }
+
+      const ctx = canvas.getContext('2d');
+      const container = canvas.parentElement;
+
+      let width = 0;
+      let height = 0;
+
+      // Interactive 3D parallax tilt and pointer-drag axial rotation
+      let targetTiltX = 0;
+      let targetTiltY = 0;
+      let currentTiltX = 0;
+      let currentTiltY = 0;
+      let isDragging = false;
+      let lastDragX = 0;
+      let dragSpinOffset = 0;
+      let dragSpinVelocity = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = container.clientWidth;
+        height = container.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Mouse & Touch handlers
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetTiltY = nx * 0.22;
+        targetTiltX = ny * 0.16;
+        if (isDragging) {
+          const dx = e.clientX - lastDragX;
+          dragSpinVelocity = dx * 0.012;
+          dragSpinOffset += dragSpinVelocity;
+          lastDragX = e.clientX;
+        }
+      });
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        lastDragX = e.clientX;
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+
+      canvas.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length > 0) {
+            isDragging = true;
+            lastDragX = e.touches[0].clientX;
+          }
+        },
+        { passive: true }
+      );
+
+      canvas.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length > 0) {
+            const rect = canvas.getBoundingClientRect();
+            const nx = ((e.touches[0].clientX - rect.left) / rect.width) * 2 - 1;
+            const ny = ((e.touches[0].clientY - rect.top) / rect.height) * 2 - 1;
+            targetTiltY = nx * 0.2;
+            targetTiltX = ny * 0.14;
+            if (isDragging) {
+              const dx = e.touches[0].clientX - lastDragX;
+              dragSpinVelocity = dx * 0.014;
+              dragSpinOffset += dragSpinVelocity;
+              lastDragX = e.touches[0].clientX;
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      canvas.addEventListener('touchend', () => {
+        isDragging = false;
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+
+      // Depth-of-field fog target matching warm off-white (#F8F8F6)
+      const BG_R = 248;
+      const BG_G = 248;
+      const BG_B = 246;
+
+      function shadeColor(baseRGB, lightFactor, fogFactor, specular = 0) {
+        const litR = Math.min(255, baseRGB[0] * lightFactor + specular * 255);
+        const litG = Math.min(255, baseRGB[1] * lightFactor + specular * 255);
+        const litB = Math.min(255, baseRGB[2] * lightFactor + specular * 255);
+        const r = Math.round(litR * (1 - fogFactor) + BG_R * fogFactor);
+        const g = Math.round(litG * (1 - fogFactor) + BG_G * fogFactor);
+        const b = Math.round(litB * (1 - fogFactor) + BG_B * fogFactor);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Authentic right-handed B-DNA geometry parameters
+      const NUM_BP = 24;
+      const BP_PER_TURN = 10.5;
+      const TWIST_PER_BP = (Math.PI * 2) / BP_PER_TURN;
+      const GROOVE_OFFSET = 2.44346; // ~140 deg major/minor groove phase asymmetry
+      const TILT_Z = (-18 * Math.PI) / 180; // ~18 deg editorial diagonal tilt
+      const SUB_STEPS = 4; // Smooth cylindrical backbone subdivisions per base pair
+
+      // Purine/Pyrimidine pattern for subtle rung length asymmetry
+      const purineOnA = [
+        true, false, true, true, false, true, false, false,
+        true, false, true, false, false, true, true, false,
+        true, false, false, true, true, false, true, false,
+      ];
+
+      // Studio directional key light (normalized top-left-front)
+      const lightDir = { x: -0.46, y: -0.62, z: 0.63 };
+
+      let spinAngle = 0;
+
+      function projectPoint(x, y, z, fov, cx, cy) {
+        const cosZ = Math.cos(TILT_Z);
+        const sinZ = Math.sin(TILT_Z);
+        let rx = x * cosZ - y * sinZ;
+        let ry = x * sinZ + y * cosZ;
+        let rz = z;
+
+        const cosY = Math.cos(currentTiltY);
+        const sinY = Math.sin(currentTiltY);
+        const tx = rx * cosY + rz * sinY;
+        const tz = -rx * sinY + rz * cosY;
+        rx = tx;
+        rz = tz;
+
+        const cosX = Math.cos(currentTiltX);
+        const sinX = Math.sin(currentTiltX);
+        const ty = ry * cosX - rz * sinX;
+        const tz2 = ry * sinX + rz * cosX;
+        ry = ty;
+        rz = tz2;
+
+        const scale = fov / (fov - rz);
+        return {
+          x: cx + rx * scale,
+          y: cy + ry * scale,
+          z: rz,
+          scale,
+        };
+      }
+
+      function draw() {
+        if (videoActive || !document.getElementById('hero-dna-canvas')) return;
+
+        // Smooth axial screw rotation + gentle drag inertia
+        spinAngle += 0.011;
+        if (!isDragging) {
+          dragSpinVelocity *= 0.92;
+          dragSpinOffset += dragSpinVelocity;
+        }
+        currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.08;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const fov = 560;
+        const helixSpan = Math.min(width * 0.96, 460);
+        const radius = Math.min(height * 0.175, 58);
+        const risePerBp = helixSpan / (NUM_BP - 1);
+        const startX = -helixSpan * 0.5;
+        const totalSpin = spinAngle + dragSpinOffset;
+
+        const primitives = [];
+        const totalSamples = (NUM_BP - 1) * SUB_STEPS;
+        const ptsA = [];
+        const ptsB = [];
+
+        // 1. Sample smooth backbone tube coordinates
+        for (let s = 0; s <= totalSamples; s++) {
+          const bpPos = s / SUB_STEPS;
+          const x = startX + bpPos * risePerBp;
+          const thetaA = bpPos * TWIST_PER_BP + totalSpin;
+          const thetaB = thetaA + GROOVE_OFFSET;
+
+          const yA = Math.sin(thetaA) * radius;
+          const zA = Math.cos(thetaA) * radius;
+          const yB = Math.sin(thetaB) * radius;
+          const zB = Math.cos(thetaB) * radius;
+
+          ptsA.push({
+            p: projectPoint(x, yA, zA, fov, cx, cy),
+            ny: Math.sin(thetaA),
+            nz: Math.cos(thetaA),
+          });
+          ptsB.push({
+            p: projectPoint(x, yB, zB, fov, cx, cy),
+            ny: Math.sin(thetaB),
+            nz: Math.cos(thetaB),
+          });
+        }
+
+        // Push backbone tube segments: Strand A (Ewha Green) & Strand B (Matte Charcoal)
+        for (let s = 0; s < totalSamples; s++) {
+          const a1 = ptsA[s];
+          const a2 = ptsA[s + 1];
+          primitives.push({
+            type: 'tube',
+            z: (a1.p.z + a2.p.z) * 0.5,
+            p1: a1.p,
+            p2: a2.p,
+            ny: (a1.ny + a2.ny) * 0.5,
+            nz: (a1.nz + a2.nz) * 0.5,
+            baseRGB: [0, 70, 42], // Deep Ewha Green (#00462A)
+            specStrength: 0.28,
+            width: 5.8,
+          });
+
+          const b1 = ptsB[s];
+          const b2 = ptsB[s + 1];
+          primitives.push({
+            type: 'tube',
+            z: (b1.p.z + b2.p.z) * 0.5,
+            p1: b1.p,
+            p2: b2.p,
+            ny: (b1.ny + b2.ny) * 0.5,
+            nz: (b1.nz + b2.nz) * 0.5,
+            baseRGB: [24, 28, 26], // Matte Charcoal (#141615 tone)
+            specStrength: 0.22,
+            width: 5.6,
+          });
+        }
+
+        // 2. Push base-pair half-rungs & phosphate spheres
+        for (let i = 0; i < NUM_BP; i++) {
+          const idx = i * SUB_STEPS;
+          const nodeA = ptsA[idx];
+          const nodeB = ptsB[idx];
+
+          const bpX = startX + i * risePerBp;
+          const thetaA = i * TWIST_PER_BP + totalSpin;
+          const thetaB = thetaA + GROOVE_OFFSET;
+
+          const yA = Math.sin(thetaA) * radius;
+          const zA = Math.cos(thetaA) * radius;
+          const yB = Math.sin(thetaB) * radius;
+          const zB = Math.cos(thetaB) * radius;
+
+          // Subtle purine (55%) vs pyrimidine (45%) asymmetry with clean central H-bond gap
+          const split = purineOnA[i % purineOnA.length] ? 0.55 : 0.45;
+          const gap = 0.055;
+          const tAEnd = split - gap;
+          const tBStart = split + gap;
+
+          const midA = projectPoint(
+            bpX,
+            yA + (yB - yA) * tAEnd,
+            zA + (zB - zA) * tAEnd,
+            fov,
+            cx,
+            cy
+          );
+          const midB = projectPoint(
+            bpX,
+            yA + (yB - yA) * tBStart,
+            zA + (zB - zA) * tBStart,
+            fov,
+            cx,
+            cy
+          );
+
+          // Half-rung A (muted sage-green)
+          primitives.push({
+            type: 'rung',
+            z: (nodeA.p.z + midA.z) * 0.5 - 1.5,
+            p1: nodeA.p,
+            p2: midA,
+            baseRGB: [98, 146, 124],
+            width: 3.1,
+          });
+
+          // Half-rung B (warm silver-gray)
+          primitives.push({
+            type: 'rung',
+            z: (nodeB.p.z + midB.z) * 0.5 - 1.5,
+            p1: nodeB.p,
+            p2: midB,
+            baseRGB: [152, 158, 154],
+            width: 3.1,
+          });
+
+          // Phosphate spheres
+          primitives.push({
+            type: 'sphere',
+            z: nodeA.p.z + 2.2,
+            p: nodeA.p,
+            r: 4.5,
+            baseRGB: [0, 70, 42],
+            hiRGB: [64, 158, 118],
+          });
+
+          primitives.push({
+            type: 'sphere',
+            z: nodeB.p.z + 2.2,
+            p: nodeB.p,
+            r: 4.3,
+            baseRGB: [24, 28, 26],
+            hiRGB: [98, 108, 102],
+          });
+        }
+
+        // Painter's Algorithm: sort back-to-front by Z-depth
+        primitives.sort((a, b) => a.z - b.z);
+
+        // Render sorted primitives with studio lighting & depth-of-field fog
+        for (let k = 0; k < primitives.length; k++) {
+          const item = primitives[k];
+          const depthNorm = Math.max(0, Math.min(1, (radius - item.z) / (radius * 2.2)));
+          const fog = Math.pow(depthNorm, 1.35) * 0.62;
+
+          if (item.type === 'tube') {
+            const dot = Math.max(0, item.ny * lightDir.y + item.nz * lightDir.z);
+            const ao = 0.52 + (1 - depthNorm) * 0.34;
+            const lightFactor = ao + dot * 0.58;
+            const spec = Math.pow(dot, 5) * item.specStrength * (1 - depthNorm * 0.7);
+            const avgScale = (item.p1.scale + item.p2.scale) * 0.5;
+
+            ctx.strokeStyle = shadeColor(item.baseRGB, lightFactor, fog, spec);
+            ctx.lineWidth = item.width * avgScale;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(item.p1.x, item.p1.y);
+            ctx.lineTo(item.p2.x, item.p2.y);
+            ctx.stroke();
+          } else if (item.type === 'rung') {
+            const lightFactor = 0.78 + (1 - depthNorm) * 0.32;
+            const avgScale = (item.p1.scale + item.p2.scale) * 0.5;
+
+            ctx.strokeStyle = shadeColor(item.baseRGB, lightFactor, fog, 0.04);
+            ctx.lineWidth = item.width * avgScale;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(item.p1.x, item.p1.y);
+            ctx.lineTo(item.p2.x, item.p2.y);
+            ctx.stroke();
+          } else if (item.type === 'sphere') {
+            const r = Math.max(1.2, item.r * item.p.scale);
+            const gx = item.p.x - r * 0.32;
+            const gy = item.p.y - r * 0.32;
+            const grad = ctx.createRadialGradient(gx, gy, r * 0.12, item.p.x, item.p.y, r);
+            grad.addColorStop(0, shadeColor(item.hiRGB, 1.15, fog * 0.8, 0.18));
+            grad.addColorStop(0.55, shadeColor(item.baseRGB, 1.0, fog, 0));
+            grad.addColorStop(1, shadeColor(item.baseRGB, 0.58, fog, 0));
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(item.p.x, item.p.y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        appState.canvasAnimationId = requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // =========================================================================
+    // MINIMALIST SVG SCHEMATICS FOR RESEARCH PILLARS (Fallback when image is empty)
+    // =========================================================================
+    function getResearchSVG(type) {
+      if (type === 'synbio') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="18" width="66" height="74" rx="4" stroke="#E4E6E3" fill="#FFFFFF" />
+            <line x1="20" y1="36" x2="66" y2="36" stroke="#141615" stroke-width="1.5" />
+            <line x1="20" y1="52" x2="54" y2="52" stroke="#C6D9CF" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line x1="20" y1="68" x2="66" y2="68" stroke="#00462A" stroke-width="1.8" />
+            <path d="M88 55H118M114 50L119 55L114 60" stroke="#00462A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="130" y="18" width="120" height="74" rx="4" stroke="#00462A" stroke-opacity="0.35" fill="#EEF4F1" />
+            <line x1="144" y1="36" x2="236" y2="36" stroke="#00462A" stroke-width="1.8" />
+            <line x1="144" y1="54" x2="236" y2="54" stroke="#00462A" stroke-width="1.8" />
+            <line x1="144" y1="72" x2="236" y2="72" stroke="#00462A" stroke-width="1.8" />
+            <text x="144" y="29" font-family="JetBrains Mono" font-size="8" fill="#00462A">ERROR-FREE LIBRARY</text>
+          </svg>
+        `;
+      }
+      if (type === 'proteomics') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="55" r="22" stroke="#141615" stroke-width="1.5" fill="#FFFFFF" />
+            <circle cx="42" cy="48" r="3" fill="#00462A" />
+            <circle cx="56" cy="54" r="3" fill="#141615" />
+            <circle cx="47" cy="64" r="3" fill="#00462A" />
+            <path d="M82 55H114M110 50L115 55L110 60" stroke="#00462A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="128" y="20" width="122" height="70" rx="4" stroke="#E4E6E3" fill="#FFFFFF" />
+            <rect x="142" y="42" width="10" height="32" rx="1.5" fill="#141615" />
+            <rect x="160" y="34" width="10" height="40" rx="1.5" fill="#00462A" />
+            <rect x="178" y="50" width="10" height="24" rx="1.5" fill="#C6D9CF" />
+            <rect x="196" y="38" width="10" height="36" rx="1.5" fill="#00462A" />
+            <rect x="214" y="46" width="10" height="28" rx="1.5" fill="#141615" />
+            <text x="142" y="84" font-family="JetBrains Mono" font-size="8" fill="#5B635E">FINGERPRINT READOUT</text>
+          </svg>
+        `;
+      }
+      if (type === 'nanotech') {
+        return `
+          <svg viewBox="0 0 260 110" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="24" width="88" height="62" rx="4" stroke="#E4E6E3" fill="#FFFFFF" />
+            <text x="26" y="46" font-family="JetBrains Mono" font-size="10" fill="#141615">01 10 00 11</text>
+            <text x="26" y="68" font-family="JetBrains Mono" font-size="10" fill="#00462A">A  C  G  T</text>
+            <path d="M114 55H142M138 50L143 55L138 60" stroke="#00462A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="198,20 236,42 236,78 198,96 160,78 160,42" stroke="#00462A" stroke-width="1.6" fill="#EEF4F1" />
+            <line x1="160" y1="42" x2="236" y2="78" stroke="#00462A" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="236" y1="42" x2="160" y2="78" stroke="#141615" stroke-width="1" stroke-dasharray="3 3" />
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 260 110" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="24" y1="86" x2="236" y2="86" stroke="#141615" stroke-width="1.5" />
+          <path d="M80 86 C80 68, 100 68, 100 52 C100 38, 120 38, 120 26" stroke="#00462A" stroke-width="1.8" />
+          <circle cx="120" cy="24" r="7" stroke="#00462A" stroke-width="1.6" fill="#EEF4F1" />
+          <path d="M120 14V4M116 8L120 4L124 8" stroke="#141615" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="148" y="44" font-family="JetBrains Mono" font-size="9" fill="#00462A">F (pN)</text>
+          <text x="148" y="60" font-family="JetBrains Mono" font-size="8" fill="#5B635E">FORCE SPECTROSCOPY</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+
+    function renderHomeView() {
+      const { meta, researchAreas, publications, news, recruiting } = LAB_DATA;
+      const recentPubs = publications.slice(0, 4);
+      const recentNews = news.slice(0, 5);
+
+      return `
+        <div class="view-animate">
+          <!-- HERO SECTION -->
+          <section class="border-b border-hairline bg-paper">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <!-- Left Column -->
+              <div class="lg:col-span-7 space-y-6">
+                <p class="font-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-ewha font-medium">
+                  ${meta.eyebrow}
+                </p>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-ink">
+                  ${meta.headline}
+                </h1>
+                <p class="text-base sm:text-[17px] text-ink-muted leading-relaxed max-w-xl">
+                  ${meta.mission}
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onclick="navigateTo('research')"
+                    class="px-5 py-3 rounded-md bg-ewha text-white text-sm font-medium hover:bg-ewha-hover transition-colors inline-flex items-center gap-2"
+                  >
+                    Explore Research <span aria-hidden="true">→</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateToJoin()"
+                    class="px-5 py-3 rounded-md border border-hairline bg-paper text-ink text-sm font-medium hover:border-ewha hover:text-ewha transition-colors"
+                  >
+                    Join Us (Recruiting)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Column: Cover-Art 3D B-DNA Renderer + ChimeraX Video Slot -->
+              <div class="lg:col-span-5">
+                <div class="relative w-full h-80 sm:h-[360px] rounded-xl border border-hairline bg-paper-warm overflow-hidden">
+                  <!-- Optional ChimeraX / Blender Loop Video (Auto-fades in if assets/dna-loop.mp4 exists) -->
+                  <video
+                    id="hero-dna-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    class="absolute inset-0 w-full h-full object-contain mix-blend-multiply opacity-0 pointer-events-none transition-opacity duration-500"
+                  ></video>
+
+                  <!-- Real-Time 3D B-DNA Double Helix Canvas -->
+                  <canvas
+                    id="hero-dna-canvas"
+                    class="w-full h-full block cursor-grab active:cursor-grabbing transition-opacity duration-500"
+                  ></canvas>
+
+                  <!-- Discreet Studio Captions -->
+                  <span class="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+                    FIG. 01 — B-DNA DUPLEX · DRAG TO ROTATE
+                  </span>
+                  <span
+                    id="hero-dna-badge"
+                    class="pointer-events-none absolute bottom-3 right-3.5 font-mono text-[10px] tracking-wide px-2 py-0.5 rounded bg-paper/85 border border-hairline text-ink-muted"
+                  >
+                    3D Studio Render
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RESEARCH HIGHLIGHTS (01/04 - 04/04) -->
+          <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-2">Research Pillars</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-ink">Core Research Areas</h2>
+              </div>
+              <button
+                type="button"
+                onclick="navigateTo('research')"
+                class="font-mono text-xs text-ink-muted hover:text-ewha transition-colors self-start sm:self-auto"
+              >
+                Full research overview →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${researchAreas
+                .map(
+                  (area) => `
+                <article
+                  onclick="navigateTo('research')"
+                  class="group cursor-pointer rounded-lg border border-hairline bg-paper hover:border-ewha-border hover:bg-paper-warm/50 p-6 sm:p-7 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-mono text-xs text-ewha font-medium">${area.index}</span>
+                      <span class="font-mono text-xs text-ink-subtle group-hover:text-ewha transition-colors">Learn more →</span>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-[26px] text-ink mb-2.5 group-hover:text-ewha transition-colors">
+                      ${area.title}
+                    </h3>
+                    <p class="text-sm text-ink-muted leading-relaxed mb-5">
+                      ${area.shortDesc}
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline/70">
+                    ${area.keywords
+                      .map(
+                        (kw) =>
+                          `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-paper-warm border border-hairline text-ink-muted">${kw}</span>`
+                      )
+                      .join('')}
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- RECENT PUBLICATIONS & NEWS (TWO-COLUMN EDITORIAL GRID) -->
+          <section class="border-t border-hairline bg-paper-warm/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <!-- Recent Publications -->
+              <div class="lg:col-span-6">
+                <div class="flex items-end justify-between mb-7">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-1.5">Publications</p>
+                    <h2 class="font-serif text-3xl text-ink">Selected Works</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="navigateTo('publications')"
+                    class="font-mono text-xs text-ink-muted hover:text-ewha transition-colors"
+                  >
+                    View all →
+                  </button>
+                </div>
+
+                <div class="divide-y divide-hairline border-y border-hairline bg-paper rounded-lg px-5">
+                  ${recentPubs
+                    .map(
+                      (pub) => `
+                    <div class="py-4">
+                      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-ewha-tint text-ewha font-medium">
+                          ${pub.journal}
+                        </span>
+                        <span class="font-mono text-[11px] text-ink-subtle">${pub.year}</span>
+                        ${
+                          pub.badge === 'Back Cover' || pub.badge === 'Frontispiece'
+                            ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-ewha-border text-ewha">${pub.badge}</span>`
+                            : ''
+                        }
+                      </div>
+                      <h3 class="text-sm font-medium text-ink leading-snug mb-1">
+                        ${pub.title}
+                      </h3>
+                      <p class="text-xs text-ink-muted">${formatAuthors(pub.authors)}</p>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- News & Updates -->
+              <div class="lg:col-span-6">
+                <div class="flex items-end justify-between mb-7">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-1.5">Updates</p>
+                    <h2 class="font-serif text-3xl text-ink">News &amp; Events</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="navigateTo('news')"
+                    class="font-mono text-xs text-ink-muted hover:text-ewha transition-colors"
+                  >
+                    All news →
+                  </button>
+                </div>
+
+                <div class="divide-y divide-hairline border-y border-hairline bg-paper rounded-lg px-5">
+                  ${recentNews
+                    .map(
+                      (item) => `
+                    <div class="py-4">
+                      <div class="flex items-center gap-2.5 mb-1">
+                        <span class="font-mono text-xs text-ewha font-medium">[${item.date}]</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-paper-warm border border-hairline text-ink-muted">${item.category}</span>
+                        ${
+                          item.isCoverHighlight
+                            ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-ewha text-white">Cover Feature</span>`
+                            : ''
+                        }
+                      </div>
+                      <p class="text-sm font-medium text-ink leading-snug mb-1">${item.title}</p>
+                      <p class="text-xs text-ink-muted leading-relaxed">
+                        ${item.description}
+                        ${
+                          item.pubId
+                            ? `<button type="button" onclick="navigateTo('publications')" class="ml-1 font-mono text-[11px] text-ewha hover:underline">View paper →</button>`
+                            : ''
+                        }
+                      </p>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DEDICATED RECRUITING CALLOUT SECTION -->
+          <section id="join-us-section" class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20">
+            <div class="rounded-xl border border-ewha-border bg-ewha-tint/55 p-7 sm:p-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                  <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded bg-ewha text-white">
+                    ${recruiting.eyebrow}
+                  </span>
+                  <h2 class="font-serif text-3xl sm:text-4xl text-ink">${recruiting.title}</h2>
+                  <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                    ${recruiting.englishNote}
+                  </p>
+                  <p class="text-sm text-ink leading-relaxed bg-paper/80 border border-ewha-border/70 rounded-lg p-4">
+                    ${recruiting.koreanNote}
+                  </p>
+
+                  <!-- Email Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href="mailto:${meta.email}?subject=[NAME Lab Inquiry]"
+                      class="px-5 py-2.5 rounded-md bg-ewha text-white text-sm font-medium hover:bg-ewha-hover transition-colors inline-flex items-center gap-2"
+                    >
+                      Send Email <span>→</span>
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyLabEmail()"
+                      class="px-4 py-2.5 rounded-md border border-ewha-border bg-paper text-ewha font-mono text-xs hover:bg-ewha-tint transition-colors inline-flex items-center gap-2"
+                    >
+                      <span>${meta.email}</span>
+                      <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-ewha-tint">Copy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Open Positions List -->
+                <div class="lg:col-span-5 space-y-3">
+                  ${recruiting.positions
+                    .map(
+                      (pos) => `
+                    <div class="rounded-lg border border-ewha-border/70 bg-paper p-4">
+                      <h3 class="text-sm font-semibold text-ink">${pos.title}</h3>
+                      <p class="text-xs text-ink-muted mt-1">${pos.desc}</p>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderResearchView() {
+      return `
+        <div class="view-animate max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <div class="max-w-2xl mb-14">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-2">Research Program</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ink mb-4">Decoding &amp; Rewriting Nucleic Acids</h1>
+            <p class="text-base text-ink-muted leading-relaxed">
+              Our laboratory integrates molecular engineering, microfluidics, and single-molecule biophysics across four interconnected research pillars.
+            </p>
+          </div>
+
+          <div class="space-y-10">
+            ${LAB_DATA.researchAreas
+              .map(
+                (area) => `
+              <section class="rounded-xl border border-hairline bg-paper overflow-hidden">
+                <div class="p-6 sm:p-8 border-b border-hairline bg-paper-warm/50 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div class="lg:col-span-8 space-y-3">
+                    <span class="font-mono text-xs text-ewha font-medium">${area.index}</span>
+                    <h2 class="font-serif text-3xl text-ink">${area.title}</h2>
+                    <p class="text-sm sm:text-base text-ink-muted leading-relaxed">${area.shortDesc}</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${area.keywords
+                        .map(
+                          (kw) =>
+                            `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-paper border border-hairline text-ink-muted">${kw}</span>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                  <div class="lg:col-span-4 rounded-lg border border-hairline bg-paper p-3 flex items-center justify-center">
+                    ${
+                      area.image
+                        ? `
+                          <img
+                            src="${area.image}"
+                            alt="${area.title}"
+                            class="w-full h-36 sm:h-40 object-contain rounded"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                          />
+                          <div class="w-full" style="display: none;">
+                            ${getResearchSVG(area.diagramType)}
+                          </div>
+                        `
+                        : getResearchSVG(area.diagramType)
+                    }
+                  </div>
+                </div>
+
+                <!-- 4-Step Conceptual Flow -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+                  ${area.flow
+                    .map(
+                      (step) => `
+                    <div class="p-5 sm:p-6">
+                      <p class="font-mono text-[11px] text-ewha uppercase tracking-wider mb-2">${step.step}</p>
+                      <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">${step.text}</p>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </section>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPeopleView() {
+      const { pi, interns } = LAB_DATA.people;
+      return `
+        <div class="view-animate max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <div class="max-w-2xl mb-14">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-2">Team</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ink mb-4">People</h1>
+            <p class="text-base text-ink-muted leading-relaxed">
+              An interdisciplinary group of scientists and engineers working at the interface of life science, chemistry, and engineering.
+            </p>
+          </div>
+
+          <!-- Principal Investigator -->
+          <section class="mb-16">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle pb-3 border-b border-hairline mb-8">
+              Principal Investigator
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- PI Portrait Frame (Photo with automatic Monogram Fallback) -->
+              <div class="lg:col-span-4">
+                <div class="aspect-[4/4.5] max-w-xs rounded-xl border border-hairline bg-paper-warm relative overflow-hidden">
+                  ${
+                    pi.photo
+                      ? `
+                        <img
+                          src="${pi.photo}"
+                          alt="${pi.name}"
+                          class="w-full h-full object-cover"
+                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        />
+                        <div class="w-full h-full flex-col items-center justify-center p-6 text-center" style="display: none;">
+                          <div class="w-24 h-24 rounded-full bg-ewha-tint border border-ewha-border flex items-center justify-center mb-4">
+                            <span class="font-serif text-4xl text-ewha">${pi.initials}</span>
+                          </div>
+                          <p class="font-serif text-2xl text-ink">${pi.name}</p>
+                          <p class="text-xs text-ink-muted mt-1">${pi.koreanName}</p>
+                          <p class="font-mono text-[10px] text-ewha uppercase tracking-widest mt-4">${pi.office}</p>
+                        </div>
+                      `
+                      : `
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                          <div class="w-24 h-24 rounded-full bg-ewha-tint border border-ewha-border flex items-center justify-center mb-4">
+                            <span class="font-serif text-4xl text-ewha">${pi.initials}</span>
+                          </div>
+                          <p class="font-serif text-2xl text-ink">${pi.name}</p>
+                          <p class="text-xs text-ink-muted mt-1">${pi.koreanName}</p>
+                          <p class="font-mono text-[10px] text-ewha uppercase tracking-widest mt-4">${pi.office}</p>
+                        </div>
+                      `
+                  }
+                </div>
+              </div>
+
+              <!-- PI Bio & Career -->
+              <div class="lg:col-span-8 space-y-6">
+                <div>
+                  <h3 class="font-serif text-3xl text-ink">${pi.name}</h3>
+                  <p class="text-sm font-medium text-ewha mt-1">${pi.role}</p>
+                  <p class="text-sm text-ink-muted">${pi.affiliation}</p>
+                </div>
+
+                <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">${pi.bio}</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                  <div class="rounded-lg border border-hairline bg-paper-warm/50 p-5">
+                    <h4 class="font-mono text-[11px] uppercase tracking-wider text-ewha mb-3">Education &amp; Career</h4>
+                    <ul class="space-y-3">
+                      ${pi.career
+                        .map(
+                          (c) => `
+                        <li class="text-xs sm:text-sm">
+                          <span class="font-mono text-[11px] text-ink-subtle block">${c.period}</span>
+                          <span class="text-ink">${c.detail}</span>
+                        </li>
+                      `
+                        )
+                        .join('')}
+                    </ul>
+                  </div>
+
+                  <div class="rounded-lg border border-hairline bg-paper-warm/50 p-5">
+                    <h4 class="font-mono text-[11px] uppercase tracking-wider text-ewha mb-3">Selected Honors</h4>
+                    <ul class="space-y-2.5">
+                      ${pi.honors
+                        .map(
+                          (h) => `
+                        <li class="text-xs sm:text-sm text-ink flex items-start gap-2">
+                          <span class="text-ewha mt-1">·</span>
+                          <span>${h}</span>
+                        </li>
+                      `
+                        )
+                        .join('')}
+                    </ul>
+                    <div class="mt-5 pt-4 border-t border-hairline flex items-center gap-3">
+                      <button
+                        type="button"
+                        onclick="copyLabEmail()"
+                        class="font-mono text-xs text-ewha hover:underline"
+                      >
+                        ${pi.email} (Copy)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Undergraduate Interns -->
+          <section class="mb-14">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle pb-3 border-b border-hairline mb-8">
+              Undergraduate Interns
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${interns
+                .map(
+                  (member) => `
+                <div class="rounded-lg border border-hairline bg-paper p-5 flex flex-col justify-between">
+                  <div>
+                    ${
+                      member.photo
+                        ? `
+                          <img
+                            src="${member.photo}"
+                            alt="${member.name}"
+                            class="w-16 h-16 rounded-full object-cover border border-hairline mb-4"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                          <div class="w-12 h-12 rounded-full bg-paper-warm border border-hairline items-center justify-center mb-4" style="display: none;">
+                            <span class="font-mono text-xs font-medium text-ewha">${member.initials}</span>
+                          </div>
+                        `
+                        : `
+                          <div class="w-12 h-12 rounded-full bg-paper-warm border border-hairline flex items-center justify-center mb-4">
+                            <span class="font-mono text-xs font-medium text-ewha">${member.initials}</span>
+                          </div>
+                        `
+                    }
+                    <h3 class="text-base font-medium text-ink">${member.name}</h3>
+                    <p class="text-xs text-ewha mt-0.5">${member.role}</p>
+                  </div>
+                  <p class="font-mono text-[11px] text-ink-subtle mt-4 pt-3 border-t border-hairline/70">
+                    ${member.major}
+                  </p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- Open Positions Card -->
+          <section class="rounded-xl border border-ewha-border bg-ewha-tint/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-1">Open Positions</p>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink">Interested in joining NAME Lab?</h3>
+              <p class="text-sm text-ink-muted mt-1">We welcome inquiries from undergraduate interns, graduate students, and postdocs.</p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateToJoin()"
+              class="px-5 py-3 rounded-md bg-ewha text-white text-sm font-medium hover:bg-ewha-hover transition-colors shrink-0"
+            >
+              View Recruiting Info →
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderPublicationsView() {
+      const years = ['All', '2026', '2025', '2023', '2022'];
+      const query = appState.pubSearchQuery.trim().toLowerCase();
+
+      const filtered = LAB_DATA.publications.filter((pub) => {
+        const matchesYear =
+          appState.pubYearFilter === 'All' || String(pub.year) === appState.pubYearFilter;
+        const matchesQuery =
+          !query ||
+          pub.title.toLowerCase().includes(query) ||
+          pub.journal.toLowerCase().includes(query) ||
+          pub.authors.toLowerCase().includes(query) ||
+          pub.abstract.toLowerCase().includes(query);
+        return matchesYear && matchesQuery;
+      });
+
+      return `
+        <div class="view-animate max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <div class="max-w-2xl mb-10">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-2">Archive</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ink mb-4">Publications</h1>
+            <p class="text-base text-ink-muted leading-relaxed">
+              Peer-reviewed journal articles and cover features in nucleic acid engineering, synthetic biology, and single-molecule biophysics.
+            </p>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-hairline">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${years
+                .map((yr) => {
+                  const active = appState.pubYearFilter === yr;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setPubYearFilter('${yr}')"
+                      class="font-mono text-xs px-3 py-1.5 rounded-md border transition-colors ${
+                        active
+                          ? 'bg-ewha text-white border-ewha'
+                          : 'bg-paper text-ink-muted border-hairline hover:border-ewha-border hover:text-ewha'
+                      }"
+                    >
+                      ${yr}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <div class="relative w-full sm:w-72">
+              <input
+                id="pub-search-input"
+                type="text"
+                value="${appState.pubSearchQuery.replace(/"/g, '&quot;')}"
+                oninput="setPubSearchQuery(this.value)"
+                placeholder="Search title, journal, author..."
+                class="w-full px-3.5 py-2 rounded-md border border-hairline bg-paper-warm/60 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ewha"
+              />
+            </div>
+          </div>
+
+          <!-- Publications List -->
+          <div class="space-y-4">
+            ${
+              filtered.length === 0
+                ? `<div class="py-14 text-center text-sm text-ink-muted border border-hairline rounded-lg bg-paper-warm/40">No publications match your current filter.</div>`
+                : filtered
+                    .map((pub) => {
+                      const isExpanded = Boolean(appState.expandedPubs[pub.id]);
+                      return `
+                        <article class="rounded-lg border border-hairline bg-paper p-5 sm:p-6 transition-colors hover:border-ewha-border">
+                          <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-ewha-tint text-ewha font-medium">${pub.journal}</span>
+                            <span class="font-mono text-xs text-ink-subtle">${pub.year}</span>
+                            ${
+                              pub.badge === 'Back Cover' || pub.badge === 'Frontispiece'
+                                ? `<span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-ewha text-white">${pub.badge}</span>`
+                                : ''
+                            }
+                          </div>
+                          <h2 class="text-base sm:text-lg font-medium text-ink leading-snug mb-1.5">
+                            ${pub.title}
+                          </h2>
+                          <p class="text-xs sm:text-sm text-ink-muted mb-4">${formatAuthors(pub.authors)}</p>
+
+                          <div class="flex flex-wrap items-center gap-3">
+                            <button
+                              type="button"
+                              onclick="togglePubAbstract('${pub.id}')"
+                              class="font-mono text-xs px-3 py-1.5 rounded border border-hairline bg-paper-warm text-ink-muted hover:text-ewha hover:border-ewha-border transition-colors"
+                            >
+                              ${isExpanded ? 'Hide Abstract −' : 'Details / Abstract +'}
+                            </button>
+                            <a
+                              href="${pub.doi}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="font-mono text-xs text-ewha hover:underline inline-flex items-center gap-1"
+                            >
+                              DOI Link <span>↗</span>
+                            </a>
+                          </div>
+
+                          ${
+                            isExpanded
+                              ? `
+                            <div class="mt-4 pt-4 border-t border-hairline text-xs sm:text-sm text-ink-muted leading-relaxed bg-paper-warm/50 rounded-md p-4">
+                              <span class="font-mono text-[10px] uppercase tracking-wider text-ewha block mb-1">Summary</span>
+                              ${pub.abstract}
+                            </div>
+                          `
+                              : ''
+                          }
+                        </article>
+                      `;
+                    })
+                    .join('')
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNewsView() {
+      return `
+        <div class="view-animate max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <div class="max-w-2xl mb-12">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ewha mb-2">Timeline</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ink mb-4">News &amp; Events</h1>
+            <p class="text-base text-ink-muted leading-relaxed">
+              Recent grants, publications, journal cover features, and milestones from NAME Lab at Ewha Womans University.
+            </p>
+          </div>
+
+          <!-- Highlighted Small Back Cover Showcase Card -->
+          <div class="mb-12 rounded-xl border border-ewha-border bg-ewha-tint/45 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4">
+              <div class="aspect-[4/5] max-w-[200px] mx-auto md:mx-0 rounded-lg border border-ewha-border bg-paper p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-serif italic text-xl text-ewha">Small</span>
+                  <span class="font-mono text-[10px] text-ink-subtle">2026</span>
+                </div>
+                <div class="my-auto py-4">
+                  <svg viewBox="0 0 120 80" class="w-full" fill="none">
+                    <path d="M12 60 Q 40 12, 60 40 T 108 20" stroke="#00462A" stroke-width="2" />
+                    <path d="M12 20 Q 40 68, 60 40 T 108 60" stroke="#141615" stroke-width="1.6" stroke-dasharray="3 3" />
+                    <circle cx="60" cy="40" r="5" fill="#00462A" />
+                  </svg>
+                </div>
+                <div class="border-t border-hairline pt-2">
+                  <p class="font-mono text-[9px] uppercase tracking-wider text-ewha">Back Cover Feature</p>
+                  <p class="font-mono text-[9px] text-ink-subtle">Choi, Wong et al.</p>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-ewha text-white">Cover Highlight</span>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ink">Selected as the Back Cover of Small (2026)</h2>
+              <p class="text-sm text-ink-muted leading-relaxed">
+                Harvard Medical School Wesley Wong 교수팀과의 공동 연구 성과가 국제학술지 <em>Small</em>의 Back Cover로 선정되었습니다.
+              </p>
+              <button
+                type="button"
+                onclick="navigateTo('publications')"
+                class="font-mono text-xs text-ewha hover:underline inline-flex items-center gap-1 pt-1"
+              >
+                View in Publications →
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Chronological Timeline -->
+          <div class="divide-y divide-hairline border-y border-hairline">
+            ${LAB_DATA.news
+              .map(
+                (item) => `
+              <article class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5">
+                  <span class="font-mono text-sm text-ewha font-medium">[${item.date}]</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-paper-warm border border-hairline text-ink-muted">
+                    ${item.category}
+                  </span>
+                </div>
+                <div class="sm:col-span-9 space-y-1.5">
+                  <h3 class="text-base font-medium text-ink">${item.title}</h3>
+                  <p class="text-sm text-ink-muted leading-relaxed">${item.description}</p>
+                  ${
+                    item.pubId
+                      ? `<button type="button" onclick="navigateTo('publications')" class="font-mono text-xs text-ewha hover:underline pt-1 inline-block">Read publication details →</button>`
+                      : ''
+                  }
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PUBLICATIONS INTERACTION HANDLERS
+    // =========================================================================
+    function setPubYearFilter(year) {
+      appState.pubYearFilter = year;
+      renderApp();
+    }
+
+    function setPubSearchQuery(value) {
+      appState.pubSearchQuery = value;
+      const inputEl = document.getElementById('pub-search-input');
+      const cursorPos = inputEl ? inputEl.selectionStart : value.length;
+      renderApp();
+      const newInput = document.getElementById('pub-search-input');
+      if (newInput) {
+        newInput.focus();
+        newInput.setSelectionRange(cursorPos, cursorPos);
+      }
+    }
+
+    function togglePubAbstract(pubId) {
+      appState.expandedPubs[pubId] = !appState.expandedPubs[pubId];
+      renderApp();
+    }
+
+    // =========================================================================
+    // MAIN RENDER & INITIALIZATION
+    // =========================================================================
+    function populateFooter() {
+      const { meta } = LAB_DATA;
+      document.getElementById('footer-location').textContent = meta.location;
+      const emailLink = document.getElementById('footer-email-link');
+      emailLink.textContent = meta.email;
+      emailLink.href = `mailto:${meta.email}`;
+      document.getElementById('footer-scholar').href = meta.scholarUrl;
+      document.getElementById('footer-dept').href = meta.deptUrl;
+      document.getElementById('footer-copyright').textContent = meta.copyright;
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (appState.currentView) {
+        case 'research':
+          root.innerHTML = renderResearchView();
+          break;
+        case 'people':
+          root.innerHTML = renderPeopleView();
+          break;
+        case 'publications':
+          root.innerHTML = renderPublicationsView();
+          break;
+        case 'news':
+          root.innerHTML = renderNewsView();
+          break;
+        case 'home':
+        default:
+          root.innerHTML = renderHomeView();
+          requestAnimationFrame(initHeroCanvas);
+          break;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateFooter();
+      updateActiveNavLinks();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
