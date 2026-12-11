@@ -419,6 +419,7 @@ publications: [
           year: 2026,
           journal: 'Nature Communications',
           badge: '2026',
+          selected: true,
           title: 'Programmable One-pot Oligonucleotides Synthesis through Temperature Regulation',
           authors: 'J Kim, J Choi, W Kim, Y Jung, T Ryu, **H Choi**†, Y Choi† (†Co-corresponding)',
           doi: 'https://scholar.google.com/scholar?q=Programmable+One-pot+Oligonucleotides+Synthesis+through+Temperature+Regulation',
@@ -430,6 +431,7 @@ publications: [
           journal: 'Small',
           badge: 'Back Cover',
           highlight: true,
+          selected: true,
           title: 'Light-Guided Molecular Patterning for Programmable and Multiplexed Single-Molecule Characterization',
           authors: '**H Choi**, A Ward, WP. Wong',
           doi: 'https://scholar.google.com/scholar?q=Light-Guided+Molecular+Patterning+for+Programmable+and+Multiplexed+Single-Molecule+Characterization',
@@ -460,6 +462,7 @@ publications: [
           year: 2025,
           journal: 'Nature Communications',
           badge: '2025',
+          selected: true,
           title: 'Oligonucleotide Subsets Selection at Single Nucleotide Resolution',
           authors: 'W Kim*, M Chon*, Y Koh*, **H Choi***, E Choi, H Park, Y Jung, T Ryu, S Kwon, Y Choi (*Co-first author)',
           doi: 'https://scholar.google.com/scholar?q=Oligonucleotide+Subsets+Selection+at+Single+Nucleotide+Resolution',
@@ -490,6 +493,7 @@ publications: [
           year: 2022,
           journal: 'Nature Biotechnology',
           badge: 'Featured',
+          selected: true,
           title: 'Purification of Multiplex Oligonucleotide Libraries by Synthesis and Selection',
           authors: '**H Choi***, Y Choi*, J Choi, AC Lee, H Yeom, J Hyun, T Ryu, S Kwon (*Co-first author)',
           doi: 'https://scholar.google.com/scholar?q=Purification+of+Multiplex+Oligonucleotide+Libraries+by+Synthesis+and+Selection',
@@ -1250,7 +1254,8 @@ publications: [
 
     function renderHomeView() {
       const { meta, researchAreas, publications, news, recruiting } = LAB_DATA;
-      const recentPubs = publications.slice(0, 4);
+      const selectedPubs = publications.filter((p) => p.selected);
+      const recentPubs = selectedPubs.length > 0 ? selectedPubs : publications.slice(0, 4);
       const recentNews = news.slice(0, 5);
 
       return `
