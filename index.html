@@ -305,15 +305,17 @@
           id: 'synthetic-biology',
           index: '01 / 04',
           title: 'Synthetic Biology',
-          image: '', // 예: 'images/research-synbio.png' (비워두면 기본 SVG 모식도 표시)
+          image: '', // 예: 'images/research-synbio.png'
           shortDesc:
             'High-fidelity, high-complexity gene library platforms overcoming microchip-based oligo synthesis errors.',
-          keywords: ['Oligo Synthesis', 'Error Correction', 'Gene Libraries', 'Programmable Polymerase'],
+          fullDesc:
+            'Programmable gene synthesis has revolutionized biomolecular engineering. Despite recent advancements in microchip-based oligonucleotide synthesis, synthesis errors remain a significant challenge. We aim to **establish a platform for generating high-fidelity, high-complexity gene libraries** that enhance protein functionality and enable the discovery of novel biomolecules.',
+          keywords: ['Gene Synthesis', 'Error Correction', 'High-Fidelity Libraries', 'Protein Engineering'],
           flow: [
-            { step: '01 · Challenge', text: 'Microchip-based DNA synthesis introduces sequence errors and drop-outs at scale.' },
-            { step: '02 · Platform', text: 'High-throughput synthesis-and-selection & temperature-controlled enzymatic synthesis.' },
-            { step: '03 · Mechanism', text: 'Single-nucleotide resolution barcode identification and sequence-independent error profiling.' },
-            { step: '04 · Application', text: 'Ultra-pure multiplex gene libraries for functional genomics and protein engineering.' },
+            { step: '01 · Challenge', text: 'Microchip-based oligonucleotide synthesis still suffers from sequence errors and drop-outs at scale.' },
+            { step: '02 · Platform', text: 'High-throughput synthesis-and-selection (MOPSS) & temperature-regulated one-pot DNA synthesis.' },
+            { step: '03 · Mechanism', text: 'Single-nucleotide resolution barcode selection and sequence-independent error profiling.' },
+            { step: '04 · Goal', text: 'Ultra-pure, high-complexity gene libraries to enhance protein function and discover novel biomolecules.' },
           ],
           diagramType: 'synbio',
         },
@@ -324,12 +326,14 @@
           image: '', // 예: 'images/research-proteomics.png'
           shortDesc:
             'Massively parallel, high-throughput single-molecule protein fingerprinting using nucleic acid probes.',
-          keywords: ['Single-Molecule', 'Protein Fingerprinting', 'DNA Barcoding', 'High-Throughput'],
+          fullDesc:
+            'Deciphering protein identities at single-molecule resolution in a highly parallel manner is a grand challenge in bioengineering. However, previous approaches have been limited by low throughput. We aim to develop a technology capable of **high-throughput single-molecule protein fingerprinting**.',
+          keywords: ['Single-Molecule', 'Protein Fingerprinting', 'Massively Parallel', 'Nucleic Acid Probes'],
           flow: [
-            { step: '01 · Challenge', text: 'Bulk mass spectrometry struggles with low-abundance proteoforms and single-cell sensitivity.' },
-            { step: '02 · Platform', text: 'DNA-barcoded molecular recognition arrays for parallel single-molecule readout.' },
-            { step: '03 · Mechanism', text: 'Kinetic and affinity fingerprinting translated into digital nucleic acid signals.' },
-            { step: '04 · Application', text: 'Next-generation clinical diagnostics and quantitative single-cell proteomics.' },
+            { step: '01 · Challenge', text: 'Existing single-molecule protein identification methods remain severely limited in throughput.' },
+            { step: '02 · Platform', text: 'Light-guided molecular patterning and DNA-barcoded recognition arrays for parallel readout.' },
+            { step: '03 · Mechanism', text: 'Multiplexed kinetic and affinity profiling translated into digital single-molecule fingerprints.' },
+            { step: '04 · Goal', text: 'Scalable single-molecule proteomics for next-generation diagnostics and cellular biology.' },
           ],
           diagramType: 'proteomics',
         },
@@ -339,13 +343,15 @@
           title: 'DNA Nanotechnology',
           image: '', // 예: 'images/research-nanotech.png'
           shortDesc:
-            'Non-genomic nucleic acid engineering: quaternary DNA digital data storage, molecular logic, and nanoscale architectures.',
-          keywords: ['DNA Data Storage', 'Molecular Computing', 'DNA Logic Circuits', 'Responsive Hydrogels'],
+            'Non-genomic nucleic acid engineering: quaternary DNA data storage, molecular logic, and nanoscale fabrication.',
+          fullDesc:
+            'Nucleic acids can be repurposed for non-genomic applications. For example, binary digital information can be encoded into quaternary DNA sequences, and arbitrary structures can be fabricated at the nanometer scale. We aim to develop **unique molecular tools for bioengineering through DNA nanotechnology**.',
+          keywords: ['Binary-to-Quaternary', 'DNA Data Storage', 'DNA Logic Circuits', 'Nanoscale Fabrication'],
           flow: [
-            { step: '01 · Challenge', text: 'Conventional silicon storage and static biomaterials face density and programmability limits.' },
-            { step: '02 · Platform', text: 'Quaternary DNA archival memory, reset-free DNA logic circuits, and photo-reactive DNA cross-links.' },
-            { step: '03 · Mechanism', text: 'Predictable Watson–Crick base pairing and strand displacement kinetics.' },
-            { step: '04 · Application', text: 'Ultra-dense archival data storage, real-time molecular computation, and polymorphing materials.' },
+            { step: '01 · Challenge', text: 'Expanding nucleic acids beyond genetic roles to overcome limits of conventional storage and materials.' },
+            { step: '02 · Platform', text: 'Quaternary DNA archival memory, reset-free DNA logic circuits, and reconfigurable DNA nanostructures.' },
+            { step: '03 · Mechanism', text: 'Programmable Watson–Crick base pairing, strand displacement, and photo-reactive DNA cross-linking.' },
+            { step: '04 · Goal', text: 'Unique nanoscale molecular tools for digital data storage, molecular computing, and bioengineering.' },
           ],
           diagramType: 'nanotech',
         },
@@ -355,13 +361,15 @@
           title: 'Biophysics',
           image: '', // 예: 'images/research-biophysics.png'
           shortDesc:
-            'High-throughput single-molecule force spectroscopy to decode force-induced signaling such as immune cell activation.',
-          keywords: ['Force Spectroscopy', 'Mechanobiology', 'Immune Activation', 'Molecular Mechanics'],
+            'High-throughput single-molecule force spectroscopy (hydrodynamic & magnetic) to decode mechanobiology.',
+          fullDesc:
+            'Force plays a crucial role in biological systems. By deciphering molecular interactions under mechanical load, the mechanisms governing force-induced transduction and regulation (e.g., immune cell activation) can be decoded. We aim to **increase the throughput of single-molecule analysis** to facilitate systematic studies.',
+          keywords: ['Hydrodynamic Force', 'Magnetic Force', 'Force Spectroscopy', 'Immune Activation'],
           flow: [
-            { step: '01 · Challenge', text: 'Mechanical forces regulate cellular signaling but are difficult to measure at high throughput.' },
-            { step: '02 · Platform', text: 'Nucleic acid-tethered massively parallel single-molecule force spectroscopy.' },
-            { step: '03 · Mechanism', text: 'Piconewton-scale force application and real-time conformational readout of receptor–ligand bonds.' },
-            { step: '04 · Application', text: 'Decoding mechanotransduction in immune cell activation and therapeutic antibody screening.' },
+            { step: '01 · Challenge', text: 'Mechanical forces regulate vital signaling pathways, yet single-molecule force measurements lack throughput.' },
+            { step: '02 · Platform', text: 'Massively parallel single-molecule force spectroscopy driven by hydrodynamic and magnetic forces.' },
+            { step: '03 · Mechanism', text: 'Precise piconewton-scale force application with multiplexed readout of molecular bond kinetics.' },
+            { step: '04 · Goal', text: 'Systematic decoding of force-induced transduction and regulation, including immune cell activation.' },
           ],
           diagramType: 'biophysics',
         },
