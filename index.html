@@ -418,9 +418,9 @@ publications: [
           year: 2026,
           journal: 'Under review',
           badge: 'Under Review',
-          title: 'Highly Purity Directed Evolution Library Synthesis via Region Selective Parallel Purification',
-          authors: '**H Choi**, Y Jung, J Choi, C Kim, T Ryu, Y Choi',
-          doi: 'https://scholar.google.com/scholar?q=Highly+Purity+Directed+Evolution+Library+Synthesis+via+Region+Selective+Parallel+Purification',
+          title: 'High-Purity, Programmable Synthesis of Highly Diverse Mutational Gene Libraries',
+          authors: '**H Choi***†, Y Jung*, J Choi*, G Cho*, C Kim, S Oh, DK Yoo, Y Choi, JS Lee, J Chung†, T Ryu†, Y Choi† (*Co-first author, †Co-corresponding)',
+          doi: '',
           abstract: 'Manuscript currently under review.',
         },
         {
@@ -453,7 +453,7 @@ publications: [
           badge: '2026',
           title: 'Pool and Conquer: Oligonucleotide Library Synthesis as a Versatile Platform for Modern Biology and Medicine',
           authors: 'M Chon, S Lee, W Kim, J Choi, K Lim, S Kwon†, Y Choi†, **H Choi**† (†Co-corresponding)',
-          doi: 'https://scholar.google.com/scholar?q=Pool+and+Conquer+Oligonucleotide+Library+Synthesis+as+a+Versatile+Platform+for+Modern+Biology+and+Medicine',
+          doi: '',
           abstract: 'Published in Experimental & Molecular Medicine (2026). †Co-corresponding author.',
         },
         {
@@ -1855,9 +1855,9 @@ publications: [
                           <h2 class="text-base sm:text-lg font-medium text-ink leading-snug mb-1.5">
                             ${pub.title}
                           </h2>
-                          <p class="text-xs sm:text-sm text-ink-muted mb-4">${formatAuthors(pub.authors)}</p>
+                          <p class="text-xs sm:text-sm text-ink-muted${pub.doi ? ' mb-4' : ''}">${formatAuthors(pub.authors)}</p>
 
-                          <div class="flex flex-wrap items-center gap-3">
+                          ${pub.doi ? `<div class="flex flex-wrap items-center gap-3">
                             <button
                               type="button"
                               onclick="togglePubAbstract('${pub.id}')"
@@ -1873,7 +1873,7 @@ publications: [
                             >
                               DOI Link <span>↗</span>
                             </a>
-                          </div>
+                          </div>` : ''}
 
                           ${
                             isExpanded
