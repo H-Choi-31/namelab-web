@@ -450,11 +450,11 @@ publications: [
           id: 'pub-2026-emm',
           year: 2026,
           journal: 'Experimental & Molecular Medicine',
-          badge: '2026',
+          badge: 'Accepted',
           title: 'Pool and Conquer: Oligonucleotide Library Synthesis as a Versatile Platform for Modern Biology and Medicine',
           authors: 'M Chon, S Lee, W Kim, J Choi, K Lim, S Kwon†, Y Choi†, **H Choi**† (†Co-corresponding)',
           doi: '',
-          abstract: 'Published in Experimental & Molecular Medicine (2026). †Co-corresponding author.',
+          abstract: 'Accepted in Experimental & Molecular Medicine (2026). †Co-corresponding author.',
         },
         {
           id: 'pub-2026-sciadv',
@@ -1847,7 +1847,7 @@ publications: [
                             <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-ewha-tint text-ewha font-medium">${pub.journal}</span>
                             <span class="font-mono text-xs text-ink-subtle">${pub.year}</span>
                             ${
-                              pub.badge === 'Back Cover' || pub.badge === 'Frontispiece'
+                              pub.badge === 'Back Cover' || pub.badge === 'Frontispiece' || pub.badge === 'Accepted'
                                 ? `<span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-ewha text-white">${pub.badge}</span>`
                                 : ''
                             }
